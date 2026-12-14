@@ -42,6 +42,7 @@ import {
   Pie,
   Cell,
 } from "recharts";
+import DatasetManagement from "./DatasetManagement";
 
 // Navigation menu
 const navigation = [
@@ -1087,51 +1088,7 @@ function App() {
     if (activePage === "Customers") return renderCustomers();
 
     if (activePage === "Dataset Management") {
-      return (
-        <>
-          <PageHeading
-            title="Dataset Management"
-            subtitle="Upload and manage customer datasets for your machine learning pipeline."
-          />
-
-          <section
-            className="panel"
-            style={{ textAlign: "center", padding: "55px 20px" }}
-          >
-            <Database size={42} color="#3b82f6" />
-
-            <h3 style={{ marginTop: 17, fontSize: 18 }}>
-              Upload your customer dataset
-            </h3>
-
-            <p style={{ color: "#8793a5", fontSize: 12, margin: "9px 0 22px" }}>
-              Choose a CSV file from your computer to begin.
-            </p>
-
-            <label className="primary-button">
-              <Upload size={16} />
-              Choose CSV file
-              <input
-                type="file"
-                accept=".csv"
-                hidden
-                onChange={handleUpload}
-              />
-            </label>
-
-            {uploadedFile && (
-              <p style={{ marginTop: 20, color: "#16a34a", fontSize: 12 }}>
-                Selected file: {uploadedFile}
-              </p>
-            )}
-
-            <p style={{ color: "#9aa5b4", fontSize: 10, marginTop: 18 }}>
-              CSV upload selection is ready. Data processing will be connected
-              in a later step.
-            </p>
-          </section>
-        </>
-      );
+      return <DatasetManagement />;
     }
 
     const descriptions = {
